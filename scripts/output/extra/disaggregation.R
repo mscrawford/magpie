@@ -242,8 +242,14 @@ if (cfg$gms$peatland == "v2") {
   peat_ini_hr <- add_columns(peat_ini_hr, addnm = "rewet", dim = "d3", fill = 0)
   peat_hr <- suppressWarnings(luscale::interpolate2(peat_lr, peat_ini_hr, map_file))
   peat_hr <- peat_hr[, getYears(peat_hr, as.integer = T) >= cfg$gms$s58_fix_peatland, ]
+} else if (cfg$gms$peatland == "off") {
+  # No peatland in the run: no peat layer to disaggregate and none held back in the land
+  # split (interpolateAvlCroplandWeighted takes peat_hr = NULL for that).
+  peat_hr <- NULL
+} else {
+  stop("disaggregation.R: no peatland handling for realization '", cfg$gms$peatland, "'")
 }
-peat_hr <- .fixCoords(peat_hr)
+if (!is.null(peat_hr)) peat_hr <- .fixCoords(peat_hr)
 
 # ============================================
 # Start disaggregation
@@ -285,7 +291,8 @@ gc()
 # Write peatland outputs
 # -----------------------------------
 
-# Write output
+# Write output (none where the run has no peatland)
+if (!is.null(peat_hr)) {
 .writeDisagg(peat_hr, peatland_hr_out_file,
   comment = "unit: Mha per grid-cell",
   message = "Write outputs peatland Mha"
@@ -309,6 +316,7 @@ out[is.infinite(out)] <- 0
   message = "Write outputs peatland share"
 )
 gc()
+}
 
 
 # ---------------------------------
