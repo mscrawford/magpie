@@ -66,12 +66,19 @@ p58_scalingFactorExp(t,j) =
     + 0$(p58_availPeatlandExp(t,j) <= 1e-4 OR p58_availLandExp(t,j) <= 1e-4);
 p58_scalingFactorExp(t,j)$(p58_scalingFactorExp(t,j) > 1) = 1; 
 
-*' Peatland scaling factor for reduction: manPeatland / totalPeatland
+*' Peatland scaling factor for reduction: manPeatland / totalPeatland (`s58_scaling_red_manland` = 0)
+*' or manPeatland / manLand (`s58_scaling_red_manland` = 1). With manLand in the denominator, drained
+*' peatland of a managed type declines in proportion to the land of that type, and as drained peatland
+*' cannot exceed managed land (`q58_peatlandMan2`) the reduction cannot exceed the drained peatland there is.
 
-p58_scalingFactorRed(t,j,manPeat58) = 
+p58_scalingFactorRed(t,j,manPeat58)$(s58_scaling_red_manland = 0) =
     (pc58_peatland(j,manPeat58) / sum(land58, pc58_peatland(j,land58)))
     $(pc58_peatland(j,manPeat58) > 1e-4 AND sum(land58, pc58_peatland(j,land58)) > 1e-4)
     + 0$(pc58_peatland(j,manPeat58) <= 1e-4 OR sum(land58, pc58_peatland(j,land58)) <= 1e-4);
+p58_scalingFactorRed(t,j,manPeat58)$(s58_scaling_red_manland = 1) =
+    (pc58_peatland(j,manPeat58) / pc58_manLand(j,manPeat58))
+    $(pc58_peatland(j,manPeat58) > 1e-4 AND pc58_manLand(j,manPeat58) > 1e-4)
+    + 0$(pc58_peatland(j,manPeat58) <= 1e-4 OR pc58_manLand(j,manPeat58) <= 1e-4);
 p58_scalingFactorRed(t,j,manPeat58)$(p58_scalingFactorRed(t,j,manPeat58) > 1) = 1; 
 
 *' @stop
