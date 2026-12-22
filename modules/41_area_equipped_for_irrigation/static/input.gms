@@ -5,7 +5,7 @@
 *** |  MAgPIE License Exception, version 1.0 (see LICENSE file).
 *** |  Contact: magpie@pik-potsdam.de
 
-$setglobal c41_initial_irrigation_area  LUH3
+$setglobal c41_initial_irrigation_area  AEI
 
 table
 f41_irrig(t_ini41,j,aei41) Available area equipped for irrigation [AVL] (mio. ha)

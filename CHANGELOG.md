@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **58_peatland** drained peatland leaves managed land proportionally, plus optional targeted reduction; unused drained peatland keeps the emission factors of its former use.
 - **scripts** added fallbacks to scripts so magpie can be run without internet access and uninteractive (not attached to a terminal)
 - **scripts** update and requirement checks moved from `start.R`/`output.R` into `updatesAndRequirements()`.
+- **41_area_equipped_for_irrigation** the initial area equipped for irrigation (`avl_irrig.cs3`) is now cropland irrigated at least once in the previous 20 years, based on physical irrigated croparea without fallow. It is the only option of `c41_initial_irrigation_area` (`AEI`); `LUH3`, `Mehta2024_Siebert2013` and `Mehta2024_Meier2018` are removed. Needs input data rev4.140L2M_m5_AEIfix or newer.
   
 ### added
 - **14_yields** Added `gsadapt_dynPastrTau_jul26` realization that enforces lower bound for tau for growing period adaptation when gsadapt switch is activated
