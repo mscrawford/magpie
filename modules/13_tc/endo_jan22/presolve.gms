@@ -32,6 +32,12 @@ if(m_year(t) > sm_fix_SSP2 AND s13_max_gdp_shr <> Inf,
 
 );
 
+* Because MAgPIE is not run at country-level, but at region level, a region
+* share is calculated that translates the countries' influence to regional level.
+* Countries are weighted by available cropland area. The weight is also needed
+* for `p13_croparea_consv_tau_factor` below, so it is set in every time step.
+p13_country_weight(i) = sum(i_to_iso(i,iso), p13_country_switch(iso) * pm_avl_cropland_iso(iso)) / sum(i_to_iso(i,iso), pm_avl_cropland_iso(iso));
+
 *** Share of cropland within conservation priority area
 p13_cropland_consv_shr(t,j) = 0;
 
@@ -43,11 +49,6 @@ if(c13_croparea_consv = 1,
 * The following lines allow to freely chose a given share of the total cropland
 * area that should be subject to conservation management with a lower land use intensity.
   if(s13_croparea_consv_shr > 0 AND m_year(t) >= s13_croparea_consv_start,
-* Because MAgPIE is not run at country-level, but at region level, a region
-* share is calculated that translates the countries' influence to regional level.
-* Countries are weighted by available cropland area.
-    p13_country_weight(i) = sum(i_to_iso(i,iso), p13_country_switch(iso) * 
-                                                 pm_avl_cropland_iso(iso)) / sum(i_to_iso(i,iso), pm_avl_cropland_iso(iso));
     p13_cropland_consv_shr(t,j) = i13_croparea_consv_fader(t) *
     (s13_croparea_consv_shr * sum(cell(i,j), p13_country_weight(i))
     + s13_croparea_consv_shr_noselect * sum(cell(i,j), 1-p13_country_weight(i)));
