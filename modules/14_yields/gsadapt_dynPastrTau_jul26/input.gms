@@ -127,6 +127,6 @@ $offdelim
 
 table f14_ext_yld_risk_constgsadapt(t_all,j,w,kve) Relative difference of yield at risk due to extremes (tDM per ha per yr)
 $ondelim
-$include "./modules/14_yields/input/f14_ext_yld_risk_constgsadap.cs3"
+$include "./modules/14_yields/input/f14_ext_yld_risk_constgsadapt.cs3"
 $offdelim
 ;
