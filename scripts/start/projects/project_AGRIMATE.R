@@ -28,6 +28,8 @@ cfg$force_download <- FALSE
 cfg$results_folder <- "output/:title::date:"
 
 
+# No calibration archive: the H12 calibration does not fit this region mapping, so the land
+# conversion costs are calibrated when the first run starts (recalibrate_landconversion_cost = "ifneeded").
 cfg$input <- c(regional    = "rev4.139Agrimate_7f4e01c8_magpie.tgz",
                cellular    = "WARNINGS4_rev4.139Agrimate_7f4e01c8_2bea75d3_cellularmagpie_c200_MRI-ESM2-0-ssp370_lpjml-afa9ad53.tgz",
                validation  = "WARNINGS1_rev4.139Agrimate_7f4e01c8_92e02314_validation.tgz",
