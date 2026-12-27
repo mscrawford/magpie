@@ -64,7 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **58_peatland** removed balance variables `v58_balance`, `v58_balance2` and their penalty `s58_balance_penalty`, which capped the reduction of managed land.
 
 ### fixed
-- **13_tc** `p13_country_weight` is set in every time step. Before, it stayed 0 until the conservation shares of the priority areas were applied, so `p13_croparea_consv_tau_factor` used only the value of the countries not selected. Results change only where conservation priority areas exist and the two tau factors differ (not in the default).
+- **13_tc** `p13_country_weight` is set in every time step. Before, it stayed 0 unless `s13_croparea_consv_shr > 0`, and then until `s13_croparea_consv_start`, so `p13_croparea_consv_tau_factor` used only the value for the countries not selected. Results can change only with `c13_croparea_consv = 1` and different tau factors (not in the default).
 - **32_forestry** NPI/NDC afforestation lock on natural forest conversion stays after the afforestation target is reached and ends at the NPI/NDC reversal.
 - **58_peatland** division by zero when managed land shrinks to a near-zero value; the reduction scaling factor is now set only where managed land is at least `s58_min_manland`.
 - **15_food** With `s15_exo_diet = 3`, alcohol was always set to zero, so `s15_exo_alcohol` and `s15_alc_scen` had no effect. Alcohol now follows these switches; results with their default settings are unchanged.
