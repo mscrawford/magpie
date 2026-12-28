@@ -372,6 +372,13 @@ start_run <- function(cfg, scenario = NULL, codeCheck = TRUE, lock_model = TRUE,
   ############# PROCESSING INPUT DATA ###################### END ############################################
   ###########################################################################################################
 
+  # yield risk due to extremes is not available for all climate scenarios
+  if (cfg$gms$s14_extremes_risk == 1 &&
+      !all(file.exists(file.path("modules/14_yields/input",
+                                 c("f14_ext_yld_risk.cs3", "f14_ext_yld_risk_constgsadapt.cs3"))))) {
+    stop("s14_extremes_risk = 1, but the cellular input data contain no yield risk for this climate scenario.")
+  }
+
   if(cfg$recalc_npi_ndc=="ifneeded") {
     aff_pol        <- magclass::read.magpie("modules/32_forestry/input/npi_ndc_aff_pol.cs3")
     ad_aolc_pol    <- magclass::read.magpie("modules/35_natveg/input/npi_ndc_ad_aolc_pol.cs3")
