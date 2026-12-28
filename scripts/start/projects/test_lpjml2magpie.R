@@ -39,7 +39,7 @@ start_run(cfg, codeCheck = FALSE)
 # rcp 1.9
 source("config/default.cfg")
 cfg$title <- paste0(title, "_RCP1.9")
-cfg$input["cellular"] <- "rev4.140L2M_m5_h12_49f536d8_cellularmagpie_c200_MRI-ESM2-0-ssp119_lpjml-afa9ad53.tgz"
+cfg$input["cellular"] <- "rev4.140L2Mcons1_h12_49f536d8_cellularmagpie_c200_MRI-ESM2-0-ssp119_lpjml-afa9ad53.tgz"
 
 # standard settings
 cfg <- setScenario(cfg, c("cc", "SSP2", "NPI", "rcp1p9"))
@@ -69,7 +69,7 @@ start_run(cfg, codeCheck = FALSE)
 # rcp 6.0
 source("config/default.cfg")
 cfg$title <- paste0(title, "_RCP6.0")
-cfg$input["cellular"] <- "rev4.140L2M_m5_h12_3ab04e35_cellularmagpie_c200_MRI-ESM2-0-ssp460_lpjml-afa9ad53.tgz"
+cfg$input["cellular"] <- "rev4.140L2Mcons1_h12_3ab04e35_cellularmagpie_c200_MRI-ESM2-0-ssp460_lpjml-afa9ad53.tgz"
 
 # standard settings
 cfg <- setScenario(cfg, c("cc", "SSP2", "NPI", "rcp6p0"))
@@ -89,7 +89,7 @@ start_run(cfg, codeCheck = FALSE)
 # rcp 8.5
 source("config/default.cfg")
 cfg$title <- paste0(title, "_RCP8.5")
-cfg$input["cellular"] <- "rev4.140L2M_m5_h12_bb2fc39b_cellularmagpie_c200_MRI-ESM2-0-ssp585_lpjml-afa9ad53.tgz"
+cfg$input["cellular"] <- "rev4.140L2Mcons1_h12_bb2fc39b_cellularmagpie_c200_MRI-ESM2-0-ssp585_lpjml-afa9ad53.tgz"
 
 # standard settings
 cfg <- setScenario(cfg, c("cc", "SSP2", "NPI", "rcp8p5"))
@@ -102,7 +102,7 @@ cfg$title <- paste0(title, "_RCP3p4-overshoot")
 
 # standard settings
 cfg <- setScenario(cfg, c("cc", "SSP2", "NPI"))
-cfg$input["cellular"] <- "rev4.140L2M_m5_h12_b51723e9_cellularmagpie_c200_MRI-ESM2-0-ssp534-over_lpjml-afa9ad53.tgz"
+cfg$input["cellular"] <- "rev4.140L2Mcons1_h12_b51723e9_cellularmagpie_c200_MRI-ESM2-0-ssp534-over_lpjml-afa9ad53.tgz"
 
 start_run(cfg, codeCheck = FALSE)
 
