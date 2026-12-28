@@ -376,7 +376,8 @@ start_run <- function(cfg, scenario = NULL, codeCheck = TRUE, lock_model = TRUE,
   if (cfg$gms$s14_extremes_risk == 1 &&
       !all(file.exists(file.path("modules/14_yields/input",
                                  c("f14_ext_yld_risk.cs3", "f14_ext_yld_risk_constgsadapt.cs3"))))) {
-    stop("s14_extremes_risk = 1, but the cellular input data contain no yield risk for this climate scenario.")
+    stop("s14_extremes_risk = 1, but the cellular input data contain no yield risk ",
+         "(not available for this climate scenario, or input data too old).")
   }
 
   if(cfg$recalc_npi_ndc=="ifneeded") {
